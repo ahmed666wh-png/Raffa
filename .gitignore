@@ -1,0 +1,10 @@
+*.xcodeproj/
+DerivedData/
+out/
+Payload/
+*.ipa
+*.mobileprovision
+*.p12
+*.p8
+.env
+.DS_Store

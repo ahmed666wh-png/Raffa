@@ -1,0 +1,66 @@
+name: Raffa
+options:
+  deploymentTarget:
+    iOS: '18.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    MARKETING_VERSION: '1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    CODE_SIGN_STYLE: Automatic
+    PRODUCT_NAME: $(TARGET_NAME)
+    BASE_ID: app.raffabells.free89b38114
+    SERVER_HOST: raffa-bells.abanoub-girg-9484.chatgpt.site
+targets:
+  Raffa:
+    type: application
+    platform: iOS
+    sources:
+    - App
+    - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) RAFFA_HOST"
+    dependencies:
+    - target: RaffaLive
+      embed: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: رفّة
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ServerHost: $(SERVER_HOST)
+        NSSupportsLiveActivities: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+        - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+  RaffaLive:
+    type: app-extension
+    platform: iOS
+    sources:
+    - Widget
+    - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_ID).live
+        SKIP_INSTALL: true
+        APPLICATION_EXTENSION_API_ONLY: true
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: رفّة
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+schemes:
+  Raffa:
+    build:
+      targets:
+        Raffa: all
