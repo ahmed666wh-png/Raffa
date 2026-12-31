@@ -7,7 +7,9 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
